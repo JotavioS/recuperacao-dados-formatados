@@ -1,0 +1,11 @@
+*.dd
+*.img
+*.vdi
+*.vmdk
+*.raw
+*.iso
+.env
+.env.*
+__pycache__/
+.deps/
+*.pyc

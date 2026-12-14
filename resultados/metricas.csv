@@ -1,0 +1,7 @@
+parser,ferramenta,originais_unicos,extraidos,recuperados_integrais,ausentes,nao_correspondentes,duplicados_de_originais,recuperacao_percentual,tempo_real_s
+original,foremost,212,153,97,115,56,0,45.75,2.62
+original,scalpel,212,381,1,211,380,0,0.47,17.38
+original,dejavu,212,212,205,7,7,0,96.7,5.97
+corrigido,foremost,212,153,103,109,50,0,48.58,2.62
+corrigido,scalpel,212,381,1,211,380,0,0.47,17.38
+corrigido,dejavu,212,212,211,1,1,0,99.53,5.97
