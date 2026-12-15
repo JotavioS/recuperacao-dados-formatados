@@ -8,28 +8,38 @@ Prof. Sidney Lima | 14 de dezembro de 2026
 
 Reprodução adaptada do capítulo 12 de *Segurança da Informação: Práticas de Laboratório*, com comparação de Foremost, Scalpel e Dejavu Forensics 2.0 (DF2).
 
-## Resultados observados
+## Resultados finais — reauditoria MD5
 
-| Métrica | Foremost | Scalpel | DF2 |
+Os resultados abaixo foram recalculados com o parser corrigido e substituem os valores da auditoria inicial. Nenhum novo carving foi executado.
+
+| Métrica | Foremost 1.5.7 | Scalpel 1.60 | Dejavu DF2 |
 |---|---:|---:|---:|
 | Originais únicos | 212 | 212 | 212 |
 | Extraídos | 153 | 381 | 212 |
-| Correspondências MD5 | 97 | 1 | 205 |
-| Recuperação integral | 45,75% | 0,47% | 96,70% |
-| Originais ausentes | 115 | 211 | 7 |
-| Saídas sem correspondência | 56 | 380 | 7 |
+| Correspondências MD5 únicas | 103 | 1 | **211** |
+| Recuperação integral | 48,58% | 0,47% | **99,53%** |
+| Originais ausentes | 109 | 211 | 1 |
+| Saídas sem correspondência | 50 | 380 | 1 |
 | Duplicados de originais | 0 | 0 | 0 |
-| Tempo real (s) | 2,62 | 17,38 | 5,97 |
+| Tempo real (s) | **2,62** | 17,38 | 5,97 |
 
-Taxa de recuperação = originais únicos recuperados / 212. Os tempos correspondem a uma execução por ferramenta; não são médias. Saídas sem correspondência não implicam necessariamente falsos positivos. DF2 operou em modo estrutural, sem ML. Os resultados não demonstram superioridade universal.
+O Dejavu recuperou 108 originais a mais que o Foremost (50,94 pontos percentuais, calculados sobre os valores não arredondados). A taxa de recuperação é a razão entre hashes originais únicos encontrados e os 212 hashes originais únicos. Os tempos representam uma execução de cada ferramenta, não médias. Saídas sem correspondência não implicam necessariamente falsos positivos.
+
+**O DF2 foi executado sem aprendizado de máquina.** O resultado decorre da configuração determinística de assinaturas e delimitação de PDFs; o experimento não mede o benefício da IA nem demonstra superioridade universal das ferramentas.
+
+Relatórios finais: [Foremost](resultados/foremost-md5-corrigido.html) · [Scalpel](resultados/scalpel-md5-corrigido.html) · [Dejavu DF2](resultados/dejavu-md5-corrigido.html) · [Métricas CSV](resultados/metricas.csv).
+
+A reauditoria SHA-256 das saídas reais ainda não foi realizada; o comparador SHA-256 foi implementado e testado com arquivos sintéticos.
+
 
 ## Arquivos
 
-- [Relatórios HTML originais](resultados/) e [métricas CSV](resultados/metricas.csv).
-- [Manifestos MD5 e SHA-256](hashes/), incluindo as saídas de cada recuperação.
+- Relatórios HTML da auditoria inicial (históricos): [Foremost](resultados/foremost.html), [Scalpel](resultados/scalpel.html) e [Dejavu](resultados/dejavu.html). Os relatórios finais corrigidos estão na seção de resultados.
+- [Manifestos de hashes](hashes/): MD5 dos originais e das saídas recuperadas; SHA-256 dos originais, da cópia e da imagem adquirida.
 - [Evidências reais](evidencias/) e log de conferência da cópia.
 - [Configurações utilizadas](config/).
-- [Comparador original](scripts/compare_files_report.py), fornecido na disciplina.
+- [Comparador original](scripts/compare_files_report.py), fornecido na disciplina e preservado.
+- [Comparador MD5 corrigido](scripts/compare_files_report_md5_corrigido.py) e [comparador SHA-256 corrigido](scripts/compare_files_report_sha256_corrigido.py).
 - [Relatório completo e PowerPoint](documentacao/).
 - [Apresentação editável no Canva](https://www.canva.com/design/DAHdvmsM84g/edit).
 
@@ -46,7 +56,7 @@ O relatório acadêmico documenta os comandos reais, a preparação, a aquisiç�
 - Scalpel 1.60: duas regras PDF originais CR/LF, modo REVERSE e teto 5.000.000 bytes.
 - DF2: geometria FAT32 detectada, offset 2.113.536 B; extensão PDF manual (`%PDF-`, `%%EOF`, último marcador antes do próximo início reconhecido, CR/LF até 2 bytes, 64 MiB). `use_ml=False`. A ordem de importação de formats e carver foi ajustada sem alterar o código-fonte.
 
-A auditoria MD5 foi realizada com o comparador da disciplina. O SHA-256 comprova a igualdade da aquisição no momento registrado. Uma imagem, um tipo de arquivo e uma execução por ferramenta; não há avaliação de fragmentação deliberada ou TRIM.
+A auditoria MD5 inicial foi realizada com o comparador da disciplina; a reauditoria utilizou o parser corrigido sobre os mesmos manifestos. O SHA-256 comprova a igualdade da aquisição no momento registrado. Uma imagem, um tipo de arquivo e uma execução por ferramenta; não há avaliação de fragmentação deliberada ou TRIM.
 
 ## Escopo e acesso
 
