@@ -77,7 +77,7 @@ Os HTML e as capturas da execução original permanecem inalterados como evidên
 ## Comparadores corrigidos e relatórios de reauditoria
 
 O comparador fornecido na disciplina permanece intacto em `scripts/compare_files_report.py`.
-As versões corrigidas utilizam um núcleo compartilhado, validam o comprimento do hash e extraem o digest ao final da linha, preservando nomes que contêm vírgulas. Também aceitam manifestos no formato convencional hash + dois espaços + caminho.
+As versões corrigidas são scripts autônomos, sem dependências externas ou arquivos auxiliares, validam o comprimento do hash e extraem o digest ao final da linha, preservando nomes que contêm vírgulas. Também aceitam manifestos no formato convencional hash + dois espaços + caminho. Cada comparador pode ser baixado e executado isoladamente com Python 3.9 ou superior.
 
 - [Comparador MD5 corrigido](scripts/compare_files_report_md5_corrigido.py)
 - [Comparador SHA-256 corrigido](scripts/compare_files_report_sha256_corrigido.py)
@@ -96,7 +96,7 @@ python scripts/compare_files_report_sha256_corrigido.py -G -o /caminho/originais
 python scripts/compare_files_report_sha256_corrigido.py -r /caminho/recuperados --suffix .pdf --original-manifest hashes/originais-sha256.txt --recovery-manifest hashes/dejavu-sha256.txt --html resultados/dejavu-sha256.html
 ```
 
-Repetir para cada ferramenta com caminhos de saída distintos. O teste automatizado cobre ambos os algoritmos, nomes com vírgulas, renomeação, duplicatas, ausências, saídas sem correspondência, manifestos inválidos e rejeição de algoritmos incompatíveis:
+Repetir para cada ferramenta com caminhos de saída distintos. Os testes automatizados executam cada script em um diretório isolado, sem módulos do repositório, e cobrem ambos os algoritmos, nomes com vírgulas, renomeação, duplicatas, ausências, saídas sem correspondência, manifestos inválidos e rejeição de algoritmos incompatíveis:
 
 ```bash
 python -m unittest discover -s scripts -p "test_compare_core.py"
